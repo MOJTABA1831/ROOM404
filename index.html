@@ -470,5 +470,5 @@ s.onload=function(){$('note').textContent='🗺️ موتور سه‌بعدی آ
 g.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js';
 g.onload=function(){var L=new THREE.GLTFLoader(),i=0;(function nx(){if(i>=MP.length){$('note').textContent='🗺️ مدل پیدا نشد؛ هزارتوی جایگزین فعال.';return}
 L.load(MP[i++],function(gl){try{if(fromGLB(gl)){fin();ap();$('note').textContent='🗺️ نقشهٔ اصلی molokol.glb بارگذاری شد.'}else nx()}catch(e){nx()}},undefined,nx)})()};
-g.onerror=function(){};document.head.appendChild(g)};document.head.appendChild(s)})();})();
+g.onerror=function(){};document.head.appendChild(g)};document.head.appendChild(s)})();
 </script></body></html>
