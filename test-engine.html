@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body,canvas{margin:0;width:100%;height:100%;display:block;touch-action:none;background:#000}#m{position:fixed;top:8px;left:8px;color:#fff;font:14px sans-serif}</style>
+<canvas id="c"></canvas><div id="m">در حال بارگذاری…</div>
+<script src="data/island-map-v2.js"></script><script src="js/engine.js"></script>
+<script>
+var E=IslandEngine,c=document.getElementById('c'),m=document.getElementById('m'),s=null;
+E.load({onDone:function(ok,msg){if(!ok||!E.initGL(c)){m.textContent='خطا: '+(msg||E.getError());return}
+var p=E.nearestFree(248,1290);E.localPos.x=p.x;E.localPos.y=p.y;m.textContent='نیمهٔ چپ: حرکت · نیمهٔ راست: چرخش';
+(function loop(t){E.render(t);requestAnimationFrame(loop)})()}});
+c.onpointerdown=function(e){c.setPointerCapture(e.pointerId);s=s||{};s[e.pointerId]={x:e.clientX,y:e.clientY,left:e.clientX<innerWidth/2}};
+c.onpointermove=function(e){var q=s&&s[e.pointerId];if(!q)return;if(q.left)E.setAnalogInput((e.clientX-q.x)/60,(e.clientY-q.y)/60);else{E.look(e.clientX-q.x,e.clientY-q.y);q.x=e.clientX;q.y=e.clientY}};
+c.onpointerup=c.onpointercancel=function(e){var q=s&&s[e.pointerId];if(q&&q.left)E.setAnalogInput(0,0);if(s)delete s[e.pointerId]};
+</script>
